@@ -7,7 +7,8 @@ import embeddings
 import rag
 
 parser = argparse.ArgumentParser(description="Semantic search + extractive RAG over CSAI302 labs 02-08")
-parser.add_argument("question")
+# parser.add_argument("question")
+parser.add_argument("question", nargs="?", default="How does an LSM tree handle writes?")
 parser.add_argument("--method", choices=["exact", "hnsw"], default="exact")
 parser.add_argument("-k", type=int, default=5, help="number of chunks to retrieve")
 parser.add_argument("--chunk-size", type=int, default=100, help="words per chunk")
